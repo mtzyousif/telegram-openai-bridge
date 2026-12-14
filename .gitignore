@@ -1,0 +1,25 @@
+# --- secrets: never commit these ---
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+data/
+session/
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# --- editors / os ---
+.DS_Store
+.idea/
+.vscode/
+*.log

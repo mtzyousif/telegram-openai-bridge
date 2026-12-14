@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Chat with your Telegram assistant bot through a local bridge.">
+  <title>Telegram Bridge</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="bar">
+      <div class="identity">
+        <img class="logo" src="/icons/icon-192.png" alt="" width="28" height="28">
+        <div>
+          <h1 data-i18n="title">جسر تيليجرام</h1>
+          <p class="status" id="status"><span class="dot" id="dot"></span><span id="statusText" data-i18n="connecting">جارٍ الاتصال…</span></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="ghost" id="langBtn" type="button" aria-label="Language">EN</button>
+        <button class="ghost icon-btn" id="newBtn" type="button" aria-label="New chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="label" data-i18n="newChat">محادثة جديدة</span>
+        </button>
+        <button class="ghost icon-btn" id="settingsBtn" type="button" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="label" data-i18n="settings">الإعدادات</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="thread" id="thread" aria-live="polite">
+      <section class="empty" id="empty">
+        <h2 data-i18n="emptyTitle">ابدأ المحادثة</h2>
+        <p data-i18n="emptyBody">اكتب رسالة وسيتم إرسالها إلى بوت تيليجرام، ثم يعود الرد هنا.</p>
+      </section>
+    </main>
+
+    <div class="banner" id="installBanner" hidden>
+      <span data-i18n="installHint">أضف التطبيق إلى الشاشة الرئيسية</span>
+      <button class="ghost" id="installBtn" type="button" data-i18n="install">تثبيت</button>
+      <button class="ghost" id="installClose" type="button" aria-label="Close">×</button>
+    </div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <textarea id="input" rows="1" placeholder="اكتب رسالتك…" data-i18n-placeholder="placeholder" enterkeyhint="send"></textarea>
+      <button id="send" type="submit" class="send" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <dialog id="settings" class="sheet">
+    <form method="dialog" class="sheet-body">
+      <h2 data-i18n="settings">الإعدادات</h2>
+      <label for="token" data-i18n="tokenLabel">رمز الوصول (إن كان مطلوبًا)</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Bearer token">
+      <p class="hint" data-i18n="tokenHint">يُحفظ في هذا المتصفح فقط. اتركه فارغًا إذا لم تضع TG_TOKEN.</p>
+      <label class="row"><input type="checkbox" id="tokenVisible"> <span data-i18n="showToken">أظهر الرمز</span></label>
+      <div class="sheet-actions">
+        <button class="primary" id="saveSettings" value="save" type="submit" data-i18n="save">حفظ</button>
+        <button class="ghost" value="cancel" type="submit" data-i18n="cancel">إلغاء</button>
+      </div>
+      <p class="meta" id="meta"></p>
+    </form>
+  </dialog>
+
+  <template id="bubbleTemplate">
+    <article class="bubble">
+      <div class="text"></div>
+      <div class="bubble-actions">
+        <button class="ghost tiny copy" type="button" data-i18n="copy">نسخ</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# `docker compose up -d` after .env is filled in and the login is done:
+#   docker compose run --rm -it gateway python -m tgbridge login
+#
+# HOST is 0.0.0.0 inside the container (its own network), and the published
+# port is bound to 127.0.0.1 on your machine, so nothing is exposed to the
+# network unless you change the left side of the port mapping.
+services:
+  gateway:
+    build: .
+    image: telegram-openai-bridge:latest
+    container_name: telegram-openai-bridge
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8788"
+      SESSION_PATH: /data/session
+    ports:
+      - "127.0.0.1:8788:8788"
+    volumes:
+      - bridge-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8788/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 4s
+      retries: 3
+      start_period: 25s
+
+volumes:
+  bridge-data:
