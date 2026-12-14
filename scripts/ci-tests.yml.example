@@ -1,3 +1,7 @@
+# Optional GitHub Actions workflow.
+# It is not active because it lives outside .github/workflows on purpose: the
+# token used to publish this repository could not create workflow files.
+# To turn it on, copy it to .github/workflows/tests.yml in the GitHub web editor.
 name: tests
 
 on:
